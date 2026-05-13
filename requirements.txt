@@ -1,0 +1,29 @@
+# =============================================================================
+# Requirements for the LiteIE driver-drowsiness project
+# Tested with Python 3.11 on Windows
+# Install with:  pip install -r requirements.txt
+# =============================================================================
+
+# --- Core deep learning ---
+# torch + torchvision: install CUDA build from https://pytorch.org/get-started/locally/
+# if a GPU is available. The CPU build also works (test.py and eval_en.py
+# require CUDA, but mejora_luz.py auto-falls-back to CPU).
+torch==2.6.0
+torchvision==0.21.0
+
+# --- Image I/O and processing ---
+numpy==2.4.3
+Pillow==12.2.0
+opencv-python==4.13.0.92
+
+# --- Real-time face / eye landmark detection ---
+# IMPORTANT: pin 0.10.14 — newer versions removed the mp.solutions API
+# that all the live-camera scripts (mejora_luz.py, somnolencia.py, etc.) use.
+mediapipe==0.10.14
+protobuf==4.25.9
+
+# --- Image-quality metrics (used only by eval_en.py) ---
+lpips==0.1.4
+
+# --- FLOPs / parameter counting (used only by flops.py) ---
+thop==0.1.1.post2209072238
