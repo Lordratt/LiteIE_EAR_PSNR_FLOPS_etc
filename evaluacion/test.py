@@ -19,7 +19,9 @@
 #   Output : enhanced images saved to data/result/, timing summary printed to console
 # =============================================================================
 
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import time
 import glob
 import torch

@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph propuesta
+        EI[eval_iluminacion.py]
+        MG[mejora_gamma.py]
+        SA[sistema_adaptativo.py]
+    end
+    subgraph pipelines
+        ML[mejora_luz.py]
+        MV[mejora_luz_video.py]
+        DCL[demo_clahe_liteie.py]
+    end
+    subgraph evaluacion
+        TR[test.py]
+        EV[eval_en.py]
+        FL[flops.py]
+    end
+    MOD[model.py<br/>LiteIE]
+    SNAP[snapshots/epoth_199.pth]
+
+    SA --> MOD
+    ML --> MOD
+    MV --> MOD
+    DCL --> MOD
+    TR --> MOD
+    EV --> MOD
+    FL --> MOD
+    MOD --> SNAP

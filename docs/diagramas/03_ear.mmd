@@ -1,0 +1,12 @@
+flowchart LR
+    F[Frame realzado] --> M[FaceMesh<br/>refine_landmarks]
+    M --> P[6 puntos ojo izq<br/>+ 6 puntos ojo der]
+    P --> E[EAR = A+B / 2C]
+    E --> S[Media movil 5 frames]
+    S --> T{EAR menor 0.18}
+    T -- si --> CTR1[contador++]
+    T -- no --> CTR0[contador = 0]
+    CTR1 --> AL{contador mayor o igual 20}
+    AL -- si --> A1[Alerta]
+    AL -- no --> A0[Sin alerta]
+    CTR0 --> A0

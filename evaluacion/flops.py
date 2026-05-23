@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import torch
 from thop import profile  # thop hooks into PyTorch to count ops as the model runs
 import model

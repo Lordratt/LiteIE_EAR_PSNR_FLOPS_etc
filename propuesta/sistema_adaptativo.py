@@ -39,6 +39,9 @@
 #   Salida  : ventana en vivo con el frame procesado, métricas y alerta
 # =============================================================================
 
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import cv2
 import math
 import numpy as np
