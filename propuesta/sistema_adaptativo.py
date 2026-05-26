@@ -171,14 +171,14 @@ def gamma_adaptativo(brillo_medio):
 # Modelo IPO:
 #   Entrada : frame — numpy array BGR uint8 de forma (H, W, 3)
 #             gamma — float positivo (< 1 aclara, > 1 oscurece)
-#   Proceso : - calcular inv = 1 / gamma (la fórmula usa el exponente inv)
-#             - construir tabla[i] = ((i/255) ** inv) * 255 para i en 0..255
+#   Proceso : - construir tabla[i] = ((i/255) ** gamma) * 255 para i en 0..255
 #             - aplicar cv2.LUT(frame, tabla)
 #   Salida  : numpy array BGR uint8 de la misma forma, corregido
 # -----------------------------------------------------------------------------
 def aplicar_gamma(frame, gamma):
-    inv = 1.0 / max(gamma, 1e-6)
-    tabla = np.array([((i / 255.0) ** inv) * 255 for i in range(256)]).astype(np.uint8)
+    # out = in^gamma directo (NO 1/gamma). Ej. con gamma=0.4 y pixel 0.2:
+    #   0.2 ** 0.4 ~= 0.525  -> aclara
+    tabla = np.array([((i / 255.0) ** gamma) * 255 for i in range(256)]).astype(np.uint8)
     return cv2.LUT(frame, tabla)
 
 
