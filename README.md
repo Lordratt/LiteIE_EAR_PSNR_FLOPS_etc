@@ -7,6 +7,81 @@ LiteIE is an ultra-lightweight, real-time low-light image enhancement framework 
 
 ---
 
+## Extensión: detección de somnolencia con realce adaptativo
+
+Este repo extiende LiteIE con un sistema adaptativo de detección de fatiga al volante en condiciones de baja iluminación.
+
+**Estructura del repositorio:**
+
+```
+model.py, utils/         # núcleo (LiteIE + utilidades CLAHE/brillo)
+tutoriales/              # scripts de práctica OpenCV + MediaPipe
+pipelines/               # pipelines aplicados (LiteIE webcam/video, comparador, demo CLAHE vs LiteIE)
+propuesta/               # prototipos del sistema adaptativo (eval iluminación, gamma, integración)
+evaluacion/              # benchmarks (test.py, eval_en.py, flops.py)
+docs/                    # diagramas mermaid del sistema
+data/, snapshots/        # datasets y pesos entrenados
+```
+
+### Setup (una sola vez)
+
+```powershell
+git clone <url-del-repo>
+cd LiteIE_EAR_PSNR_FLOPS_etc
+
+# Necesitas Python 3.11 y uv (https://docs.astral.sh/uv/)
+uv venv --python 3.11
+uv pip install -r requirements.txt
+```
+
+### Cada vez que vayas a usarlo
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Demo principal: comparador de métodos sobre video
+
+```powershell
+python pipelines\comparar_metodos.py --video data\vid1eval.mp4 --metodo adaptativo
+```
+
+Flags disponibles:
+
+| Flag | Opciones | Default | Qué hace |
+|------|----------|---------|----------|
+| `--video` | ruta al .mp4 | `data\vid1eval.mp4` | Cuál video usar |
+| `--metodo` | `gamma`, `adaptativo`, `liteie`, `clahe` | `adaptativo` | Algoritmo de realce |
+| `--denoise` | `none`, `bilateral`, `nlm`, `media` | `bilateral` | Filtro anti-ruido post-realce |
+| `--predenoise` | `none`, `bilateral`, `nlm`, `media` | `none` | Denoise antes del realce |
+| `--roi` | `yes`, `no` | `yes` | Realzar solo ojos+boca (más rápido) |
+
+Sale con `q` o `ESC`. Panel izquierdo: frame mejorado. Panel derecho: original. Métricas en vivo (EAR, MAR, PSNR, SSIM, brillo, FPS) sobre la región de interés.
+
+### Pipelines individuales
+
+```powershell
+python pipelines\mejora_luz.py            # LiteIE + EAR en webcam (siempre activo)
+python pipelines\mejora_luz_video.py      # LiteIE + EAR sobre video
+python pipelines\demo_clahe_liteie.py     # comparativo CLAHE vs LiteIE
+python propuesta\sistema_adaptativo.py    # sistema completo: clasifica luz, decide gamma/LiteIE, EAR
+python propuesta\eval_iluminacion.py      # solo el clasificador de iluminación
+python propuesta\mejora_gamma.py          # solo gamma adaptativo
+```
+
+### Benchmarks del modelo original
+
+```powershell
+python evaluacion\flops.py     # parámetros + FLOPs + MACs
+python evaluacion\test.py      # inferencia batch sobre data/test_data/  (requiere GPU)
+python evaluacion\eval_en.py   # PSNR/SSIM/LPIPS vs data/LOL/            (requiere GPU)
+```
+
+> Para activar GPU (NVIDIA), reinstalar torch con la wheel CUDA:
+> `uv pip install --python .venv\Scripts\python.exe --index-url https://download.pytorch.org/whl/cu124 torch==2.6.0 torchvision==0.21.0`
+
+---
+
 ## Highlights
 
 1. **Ultra-light backbone:**  
